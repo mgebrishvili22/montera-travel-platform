@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: 'Noto Serif Georgian', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', 'Noto Sans Georgian', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-brand-orange: #E5590C;
+  --color-brand-orange-hover: #C2470A;
+  --color-warm-bg: #FDF9F3;
+  --color-warm-border: #ECE1D2;
+  --color-ink: #1C160F;
+}
+
+@layer base {
+  :root {    --font-sora: 'Noto Serif Georgian', Georgia, serif;
+    --font-inter: 'Inter', 'Noto Sans Georgian', sans-serif;
+  --font-mono: 'Inter', 'Noto Sans Georgian', sans-serif;
+    color-scheme: light;
+  }
+
+  html.dark, body.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: 'Inter', 'Noto Sans Georgian', sans-serif;
+    background-color: #FDF9F3;
+    color: #1C160F;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  body.dark {
+    background-color: #12100E;
+    color: #EFEAE2;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Noto Serif Georgian', Georgia, 'Times New Roman', serif !important;
+    letter-spacing: -0.01em;
+  }
+
+  .font-sans {
+    font-family: 'Inter', 'Noto Sans Georgian', sans-serif !important;
+  }
+
+  /* Figures & prices: clean sans with aligned numerals, no typewriter face */
+  .font-mono, code, pre, .tabular-nums, [data-price] {
+    font-family: 'Inter', 'Noto Sans Georgian', sans-serif !important;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* 3D Dimensional Elevation & Hover Physics */
+.card-3d {
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.2s ease;
+  will-change: transform, box-shadow;
+}
+
+.card-3d:hover {
+  transform: translateY(-6px) scale(1.01);
+}
+
+.shadow-3d-card {
+  box-shadow: 
+    0 1px 2px rgba(28, 22, 15, 0.04),
+    0 6px 16px -2px rgba(28, 22, 15, 0.06),
+    0 16px 32px -4px rgba(28, 22, 15, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark .shadow-3d-card {
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 16px 36px -4px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.shadow-3d-orange {
+  box-shadow: 
+    0 4px 12px -2px rgba(229, 89, 12, 0.35),
+    0 12px 24px -4px rgba(229, 89, 12, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 2px 0 #b33e04;
+}
+
+.shadow-3d-orange:hover {
+  box-shadow: 
+    0 6px 16px -2px rgba(229, 89, 12, 0.45),
+    0 16px 32px -4px rgba(229, 89, 12, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 0 #b33e04;
+}
+
+.shadow-3d-orange:active {
+  transform: translateY(2px);
+  box-shadow: 
+    0 2px 6px 0 rgba(229, 89, 12, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 0 #b33e04;
+}
+
+.glass-card-light {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(253, 249, 243, 0.92));
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(236, 225, 210, 0.85);
+}
+
+.dark .glass-card-light {
+  background: linear-gradient(135deg, rgba(28, 24, 21, 0.95), rgba(18, 16, 14, 0.95));
+  border: 1px solid rgba(50, 42, 36, 0.85);
+}
+
+.floating-mesh-bg {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(229, 89, 12, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(14, 124, 134, 0.06) 0px, transparent 50%);
+}
+
+.dark .floating-mesh-bg {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(229, 89, 12, 0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(14, 124, 134, 0.08) 0px, transparent 50%);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(150, 140, 130, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 140, 130, 0.4);
+}
+
+/* Lenis inertial scrolling — luxury glide with momentum */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Brand text accent — AA contrast on paper, glow-safe on dark.
+   Remaps every plain text-[#E5590C] utility (hover states keep punch). */
+.text-\[\#E5590C\] {
+  color: #C2470A;
+}
+
+.dark .text-\[\#E5590C\] {
+  color: #FB923C;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Ken Burns — slow cinematic zoom for hero backdrop */
+  .ken-burns {
+    animation: ken-burns 24s ease-in-out infinite alternate;
+  }
+
+  @keyframes ken-burns {
+    from {
+      transform: scale(1) translate(0, 0);
+    }
+    to {
+      transform: scale(1.12) translate(-1.5%, -2%);
+    }
+  }
+
+  /* Marquee — seamless destinations ticker */
+  .marquee-track {
+    animation: marquee 32s linear infinite;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Entrance — staggered card appearance on mount */
+  .animate-enter {
+    animation: enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.5rem;
+  }
+}

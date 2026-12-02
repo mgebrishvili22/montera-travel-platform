@@ -1,0 +1,436 @@
+{
+  "entities": {
+    "Tour": {
+      "title": "Tour",
+      "description": "Outdoor, cultural, or cinematic adventure package created by a certified operator",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique tour identifier"
+        },
+        "operatorId": {
+          "type": "string",
+          "description": "UID of the operator who owns this tour"
+        },
+        "operatorName": {
+          "type": "string",
+          "description": "Display name of the operator"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the tour experience",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed markdown or text itinerary and description",
+          "maxLength": 5000
+        },
+        "type": {
+          "type": "number",
+          "description": "TourType enum index"
+        },
+        "country": {
+          "type": "string",
+          "description": "Country where the tour takes place"
+        },
+        "region": {
+          "type": "string",
+          "description": "Specific sub-region or valley"
+        },
+        "difficultyLevel": {
+          "type": "number",
+          "description": "DifficultyLevel enum value"
+        },
+        "durationDays": {
+          "type": "number",
+          "description": "Duration in days"
+        },
+        "pricePerPerson": {
+          "type": "number",
+          "description": "Base price in USD per person"
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency code such as USD"
+        },
+        "maxParticipants": {
+          "type": "number",
+          "description": "Maximum allowed participants per departure"
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether the tour is visible in public catalog"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Hero photo preview URL"
+        },
+        "averageRating": {
+          "type": "number",
+          "description": "Average review score from 1.0 to 5.0"
+        },
+        "reviewCount": {
+          "type": "number",
+          "description": "Total number of completed guest reviews"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of creation"
+        }
+      },
+      "required": ["operatorId", "title", "country", "pricePerPerson"]
+    },
+    "TourDeparture": {
+      "title": "TourDeparture",
+      "description": "Specific date departure instance for a tour",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique departure identifier"
+        },
+        "tourId": {
+          "type": "string",
+          "description": "ID of the associated tour"
+        },
+        "departureDate": {
+          "type": "string",
+          "description": "ISO timestamp of departure start"
+        },
+        "minParticipants": {
+          "type": "number",
+          "description": "Minimum quorum needed for departure"
+        },
+        "maxParticipants": {
+          "type": "number",
+          "description": "Capacity ceiling"
+        },
+        "bookingDeadline": {
+          "type": "string",
+          "description": "ISO timestamp when booking window closes"
+        },
+        "status": {
+          "type": "number",
+          "description": "DepartureStatus enum value"
+        },
+        "bookedParticipants": {
+          "type": "number",
+          "description": "Current confirmed participants"
+        },
+        "spotsRemaining": {
+          "type": "number",
+          "description": "Available remaining spots"
+        }
+      },
+      "required": ["tourId", "departureDate", "maxParticipants"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Guest reservation and escrow pass for a departure",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Booking ticket identifier"
+        },
+        "tourDepartureId": {
+          "type": "string",
+          "description": "Departure window ID"
+        },
+        "tourId": {
+          "type": "string",
+          "description": "Tour ID"
+        },
+        "tourTitle": {
+          "type": "string",
+          "description": "Tour display name"
+        },
+        "country": {
+          "type": "string",
+          "description": "Tour country"
+        },
+        "departureDate": {
+          "type": "string",
+          "description": "ISO departure date"
+        },
+        "numberOfParticipants": {
+          "type": "number",
+          "description": "Party headcount"
+        },
+        "totalPrice": {
+          "type": "number",
+          "description": "Total payment in USD"
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency code"
+        },
+        "status": {
+          "type": "number",
+          "description": "BookingStatus enum (0=Pending, 1=Confirmed, 2=Cancelled)"
+        },
+        "isCompleted": {
+          "type": "boolean",
+          "description": "Marked completed after expedition ends"
+        },
+        "userId": {
+          "type": "string",
+          "description": "UID of the guest who placed the booking"
+        },
+        "userFullName": {
+          "type": "string",
+          "description": "Primary guest name"
+        },
+        "userEmail": {
+          "type": "string",
+          "description": "Guest contact email"
+        },
+        "reviewed": {
+          "type": "boolean",
+          "description": "Whether a review has been submitted"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO creation timestamp"
+        }
+      },
+      "required": ["tourDepartureId", "tourId", "numberOfParticipants", "totalPrice", "userId"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Post-tour guest review and rating",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique review ID"
+        },
+        "tourId": {
+          "type": "string",
+          "description": "Tour being reviewed"
+        },
+        "bookingId": {
+          "type": "string",
+          "description": "Booking ID certifying completion"
+        },
+        "userId": {
+          "type": "string",
+          "description": "UID of author"
+        },
+        "userFullName": {
+          "type": "string",
+          "description": "Reviewer name"
+        },
+        "rating": {
+          "type": "number",
+          "description": "1 to 5 star rating"
+        },
+        "comment": {
+          "type": "string",
+          "description": "Written feedback"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp"
+        }
+      },
+      "required": ["tourId", "rating", "userFullName"]
+    },
+    "Partner": {
+      "title": "Partner",
+      "description": "Local business partner affiliated with operator",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique partner identifier"
+        },
+        "operatorId": {
+          "type": "string",
+          "description": "Operator UID who manages this partner"
+        },
+        "name": {
+          "type": "string",
+          "description": "Business or provider name"
+        },
+        "type": {
+          "type": "number",
+          "description": "PartnerType enum value"
+        },
+        "commissionPercent": {
+          "type": "number",
+          "description": "Agreed commission percentage"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp"
+        }
+      },
+      "required": ["operatorId", "name", "type"]
+    },
+    "TourComponent": {
+      "title": "TourComponent",
+      "description": "Sub-component or bundled experience item provided by a partner",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique component ID"
+        },
+        "tourId": {
+          "type": "string",
+          "description": "Associated tour ID"
+        },
+        "partnerId": {
+          "type": "string",
+          "description": "Associated partner ID"
+        },
+        "partnerName": {
+          "type": "string",
+          "description": "Partner business name"
+        },
+        "title": {
+          "type": "string",
+          "description": "Component title"
+        },
+        "componentType": {
+          "type": "number",
+          "description": "ComponentType enum"
+        },
+        "status": {
+          "type": "number",
+          "description": "ComponentStatus enum"
+        },
+        "plannedCost": {
+          "type": "number",
+          "description": "Internal cost to operator"
+        }
+      },
+      "required": ["tourId", "title", "componentType"]
+    },
+    "LedgerEntry": {
+      "title": "LedgerEntry",
+      "description": "Escrow and financial transaction audit entry",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Ledger entry ID"
+        },
+        "bookingId": {
+          "type": "string",
+          "description": "Associated booking ID"
+        },
+        "tourTitle": {
+          "type": "string",
+          "description": "Tour title"
+        },
+        "type": {
+          "type": "number",
+          "description": "LedgerType enum"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Transaction amount in USD"
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency code"
+        },
+        "note": {
+          "type": "string",
+          "description": "Audit narrative note"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp"
+        }
+      },
+      "required": ["type", "amount", "currency", "note"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User or operator profile document",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User or company name"
+        },
+        "role": {
+          "type": "string",
+          "description": "Role: User or Operator"
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Operator company name"
+        },
+        "averageRating": {
+          "type": "number",
+          "description": "Operator rating"
+        },
+        "reviewCount": {
+          "type": "number",
+          "description": "Operator total review count"
+        },
+        "completedToursCount": {
+          "type": "number",
+          "description": "Number of successfully completed tours"
+        },
+        "bio": {
+          "type": "string",
+          "description": "Operator bio"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO registration timestamp"
+        }
+      },
+      "required": ["userId", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/tours/{tourId}": {
+      "schema": "Tour",
+      "description": "Collection of all curated experience tours"
+    },
+    "/departures/{departureId}": {
+      "schema": "TourDeparture",
+      "description": "Collection of departure windows"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Collection of user bookings and passes"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Collection of tour reviews"
+    },
+    "/partners/{partnerId}": {
+      "schema": "Partner",
+      "description": "Collection of partner businesses"
+    },
+    "/components/{componentId}": {
+      "schema": "TourComponent",
+      "description": "Collection of bundled tour components"
+    },
+    "/ledger/{ledgerId}": {
+      "schema": "LedgerEntry",
+      "description": "Financial escrow and audit log"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Registered hiker and operator accounts"
+    }
+  }
+}

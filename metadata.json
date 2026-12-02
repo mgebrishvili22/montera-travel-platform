@@ -1,0 +1,6 @@
+{
+    "name": "Montera — Mountain Experiences",
+  "description": "Curated outdoor and cultural experiences marketplace connecting guests, certified operators, and local partner businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
